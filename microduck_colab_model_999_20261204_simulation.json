@@ -1,0 +1,44 @@
+{
+  "policy_file": "walking_train.onnx",
+  "policy_sha256": "05fa8d091ac95c843445a1b4e639fd178b5d60936fa7f4bee06e464f04ccb9f2",
+  "training_checkpoint": "model_999.pt",
+  "training_task": "Mjlab-Velocity-Flat-MicroDuck",
+  "training_hardware": "Tesla T4 (per runtime_versions.json)",
+  "simulator": "MuJoCo 3.10.0",
+  "test": "flat ground, initialized in default standing pose, fixed forward command; no obstacles",
+  "command_m_s": [
+    0.3,
+    0.0,
+    0.0
+  ],
+  "duration_s": 8.0,
+  "control_hz": 50,
+  "input_shape": [
+    1,
+    61
+  ],
+  "output_shape": [
+    1,
+    14
+  ],
+  "initial_position_m": [
+    0.0,
+    0.0,
+    0.125
+  ],
+  "final_position_m": [
+    0.5862929285321055,
+    0.29442834121717454,
+    0.11672512907505109
+  ],
+  "net_xy_displacement_m": [
+    0.5860430171003458,
+    0.29448702565991547
+  ],
+  "horizontal_path_length_m": 1.0316726203754767,
+  "final_upright_metric": 0.9998010436729775,
+  "fell": false,
+  "first_fall_time_s": null,
+  "frames": 80,
+  "limitation": "One simulation rollout is an initial behavior check only. It is not a statistical gait evaluation, ONNX-vs-training equivalence check, or physical-robot safety certification."
+}

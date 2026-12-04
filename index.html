@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroDuck 訓練結果展示</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif; }
+    body { max-width: 1050px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin-bottom: .3rem; }
+    .muted { color: #687586; }
+    .panel { border: 1px solid #8592a31f; border-radius: 12px; padding: 18px; margin: 18px 0; background: color-mix(in srgb, Canvas 96%, #789 4%); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .metric { border-left: 3px solid #367bf5; padding: 8px 12px; background: color-mix(in srgb, Canvas 94%, #367bf5 6%); }
+    .metric strong { display: block; font-size: 1.35rem; }
+    img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+    .chart { width: 100%; max-width: 760px; height: auto; }
+    .notice { border-left: 4px solid #d49a25; padding: 10px 14px; background: color-mix(in srgb, Canvas 92%, #d49a25 8%); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid #8592a333; }
+    code { overflow-wrap: anywhere; }
+    @media (prefers-color-scheme: dark) { .muted { color: #aeb8c5; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">強化學習成果 · Colab / Tesla T4 · MuJoCo 模擬</p>
+    <h1>MicroDuck 行走策略：訓練結果展示</h1>
+    <p>本頁整理 <code>microduck_result_20261203T131930Z_242878</code> 中的實際訓練設定、匯出模型，以及後續單次 MuJoCo 初步測試。</p>
+  </header>
+
+  <section class="panel" aria-labelledby="outcome-title">
+    <h2 id="outcome-title">最終模型模擬畫面</h2>
+    <img src="microduck_colab_model_999_20261204_rollout.gif" alt="使用 Colab 訓練第 999 次檢查點匯出的 MicroDuck 策略，在 MuJoCo 平地收到向前指令後行走 8 秒的動畫">
+    <p class="muted">使用新訓練匯出的 <code>walking_train.onnx</code>；不是舊的 <code>walking_step_1998.onnx</code>。模擬 8 秒，前進指令 0.30 m/s，未跌倒。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="metrics-title">
+    <h2 id="metrics-title">單次 MuJoCo 初步測試</h2>
+    <div class="grid">
+      <div class="metric"><strong>0.586 m</strong>淨向前位移（X）</div>
+      <div class="metric"><strong>0.294 m</strong>側向偏移（Y）</div>
+      <div class="metric"><strong>1.032 m</strong>水平路徑總長</div>
+      <div class="metric"><strong>8 s / 未跌倒</strong>單次 rollout 結果</div>
+    </div>
+    <svg class="chart" viewBox="0 0 760 220" role="img" aria-labelledby="bar-title bar-desc">
+      <title id="bar-title">模擬位移與命令理想距離比較</title>
+      <desc id="bar-desc">前進命令每秒0.30公尺持續8秒，理想前進位移為2.4公尺；實際X方向淨位移0.586公尺，Y方向側移0.294公尺。兩者同圖比例顯示。</desc>
+      <text x="12" y="35" font-size="16" fill="currentColor">理想前進位移 (0.30 × 8 s)</text>
+      <rect x="250" y="16" width="420" height="30" rx="5" fill="#8a96a322" stroke="#8a96a3"/>
+      <text x="680" y="37" font-size="16" fill="currentColor">2.400 m</text>
+      <text x="12" y="91" font-size="16" fill="currentColor">實際 X 淨位移</text>
+      <rect x="250" y="70" width="103" height="30" rx="5" fill="var(--vscode-charts-blue, #367bf5)"/>
+      <text x="363" y="91" font-size="16" fill="currentColor">0.586 m</text>
+      <text x="12" y="147" font-size="16" fill="currentColor">側向 Y 偏移</text>
+      <rect x="250" y="126" width="52" height="30" rx="5" fill="var(--vscode-charts-orange, #e58a32)"/>
+      <text x="312" y="147" font-size="16" fill="currentColor">0.294 m</text>
+      <line x1="250" y1="174" x2="670" y2="174" stroke="currentColor" stroke-opacity=".35"/>
+      <text x="246" y="200" font-size="13" fill="currentColor">0</text>
+      <text x="454" y="200" font-size="13" fill="currentColor">1.2</text>
+      <text x="653" y="200" font-size="13" fill="currentColor">2.4 m</text>
+    </svg>
+    <p class="notice">這只是固定起始姿勢、平地、無障礙物、固定速度指令下的一次測試，不是多回合成功率、正式 gait 評估或真機安全認證。結果顯示能站住並前進，但側向偏移明顯，尚未達到 2.4 m 理想前進距離。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="curve-title">
+    <h2 id="curve-title">訓練曲線（TensorBoard 實際紀錄）</h2>
+    <p>曲線包含 1000 個 iteration 記錄點。細線是每次更新的原始值，粗線是 25 次更新的移動平均，方便看整體趨勢。</p>
+    <img src="microduck_colab_training_curves.png" alt="TensorBoard 訓練曲線：Mean Reward 從約 0.11 上升至 81.45；Mean Episode Length 從約 21 步上升至 859 步，虛線代表每回合 1000 步上限。">
+    <ul>
+      <li><strong>Mean Reward：</strong>約從 0.11 上升至 81.45，最高 84.50（iteration 955）。整體上升表示策略取得較高訓練獎勵。</li>
+      <li><strong>Mean Episode Length：</strong>由約 21 步上升至 859 步；每回合上限約 1000 步。在 50 Hz 下，最後平均約 17.2 秒，接近 20 秒上限。</li>
+    </ul>
+    <p class="notice">高 reward 和較長 episode 是訓練進步的訊號，不保證真機表現。前面的單次 MuJoCo 測試仍看到側向偏移。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="diagnostics-title">
+    <h2 id="diagnostics-title">其他訓練指標</h2>
+    <img src="microduck_colab_training_diagnostics.png" alt="TensorBoard 診斷曲線：跌倒終止指標、PPO value loss、訓練 FPS 及線速度追蹤 reward。">
+    <ul>
+      <li><strong>跌倒終止指標：</strong>最後的 logged scalar 約 0.38，早期最高約 18.46；這是原始記錄值，不是百分比或直接成功率。</li>
+      <li><strong>線速度追蹤 reward：</strong>約從 0.01 增至 0.97；這是 reward 分項，不代表速度達到 0.97 m/s。</li>
+      <li><strong>Total FPS：</strong>訓練吞吐量最後約 6915 steps/s，不是鴨子的走路速度。</li>
+    </ul>
+    <p><a href="microduck_colab_training_metrics.csv">下載完整 TensorBoard 指標 CSV</a> · <a href="microduck_colab_training_metrics_summary.json">查看指標摘要 JSON</a></p>
+  </section>
+
+  <section class="panel" aria-labelledby="params-title">
+    <h2 id="params-title">訓練設定（來自實際 params）</h2>
+    <table>
+      <tbody>
+        <tr><th>任務</th><td><code>Mjlab-Velocity-Flat-MicroDuck</code>：平地速度控制行走</td></tr>
+        <tr><th>硬體 / 軟體</th><td>Tesla T4、CUDA 12.8、MuJoCo 3.10.0、mjlab 1.3.0</td></tr>
+        <tr><th>並行環境</th><td>512 個模擬環境；每個環境每次迭代採樣 24 個步驟</td></tr>
+        <tr><th>訓練長度</th><td>設定 1000 iterations；匯出 checkpoint 標記為 999（程式從 0 編號）</td></tr>
+        <tr><th>演算法</th><td>PPO；Adam，learning rate 0.001；每次更新 5 個 learning epochs、4 個 mini-batches</td></tr>
+        <tr><th>策略網路</th><td>MLP 隱藏層 512 → 256 → 128；ELU；有 observation normalization</td></tr>
+        <tr><th>隨機種子 / 存檔</th><td>seed 42；每 25 次迭代存 checkpoint；沒有從舊 checkpoint 續訓</td></tr>
+        <tr><th>動作 / 輸入</th><td>61 個觀察數值 → 14 個關節動作輸出</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="time-title">
+    <h2 id="time-title">訓練時間（來自 event 紀錄）</h2>
+    <p>第一個訓練 scalar 記錄於 2026-12-03 12:43:20 UTC，最後一個記錄於 13:19:27 UTC；兩者相差約 <strong>36 分 08 秒</strong>。這是 TensorBoard 首末記錄的時間差，可能不含啟動前的安裝與準備時間。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="files-title">
+    <h2 id="files-title">交付檔案</h2>
+    <ul>
+      <li><code>checkpoint/model_999.pt</code>：可續訓的 PyTorch checkpoint。</li>
+      <li><code>export/walking_train.onnx</code>：推論用策略模型。</li>
+      <li><code>export/walking_train.validation.json</code>：ONNX 結構與有限輸出檢查；不是行走品質測試。</li>
+      <li><code>params/agent.yaml</code>、<code>params/env.yaml</code>：訓練超參數與模擬環境設定。</li>
+      <li><code>events.out.tfevents…</code>：TensorBoard 原始訓練紀錄；已匯出成上方曲線與 CSV。</li>
+    </ul>
+    <p><a href="microduck_colab_training_metrics.csv">下載訓練指標 CSV</a> · <a href="microduck_colab_training_metrics_summary.json">下載指標摘要</a> · <a href="walking_train_colab.onnx">下載 ONNX 模型</a> · <a href="events.out.tfevents.1796301794.3ce5b7f70292.6831.0">下載原始 TensorBoard event</a></p>
+  </section>
+</body>
+</html>

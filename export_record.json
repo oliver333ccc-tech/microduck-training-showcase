@@ -1,0 +1,11 @@
+{
+  "upstream_commit": "bae39f5900b318f7e87fc485c30a31213cfa14eb",
+  "task": "Mjlab-Velocity-Flat-MicroDuck",
+  "lock_sha256": "2eeeb680025baa737e7ccf3a87da3695a9d49b228de0bb60d8af0c022ab5f1aa",
+  "created_utc": "2026-12-03T12:40:35Z",
+  "checkpoint": "/content/drive/MyDrive/MicroduckColab/logs/rsl_rl/microduck_colab_walk/2026-12-03_12-43-09_colab-train-4966c57dee/model_999.pt",
+  "checkpoint_sha256": "a6dcacccb3c583500cd902dc30ab8bd0bad58cc2c14dbce8de36332a9edd788f",
+  "onnx": "/content/drive/MyDrive/MicroduckColab/exports/20261203T131930Z_242878/walking_train.onnx",
+  "kind": "train",
+  "warning": "Not validated on a physical robot. Smoke outputs are for pipeline tests only."
+}

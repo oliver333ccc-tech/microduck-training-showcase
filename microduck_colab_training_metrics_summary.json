@@ -1,0 +1,73 @@
+{
+  "source_event_file": "events.out.tfevents.1796301794.3ce5b7f70292.6831.0",
+  "source_size_bytes": 2959256,
+  "source_sha256": "3f76a939c8b98a0257392366ef582ee2a78d0664aa1c5ac8de30d2cb8926929c",
+  "training_steps": {
+    "count": 1000,
+    "first_iteration": 0,
+    "last_iteration": 999
+  },
+  "training_wall_time_utc": {
+    "first": "2026-12-03T12:43:20.133574+00:00",
+    "last": "2026-12-03T13:19:27.643275+00:00",
+    "elapsed_seconds": 2167.5097012519836,
+    "elapsed_hms": "0:36:08"
+  },
+  "interpretation": {
+    "mean_episode_length_limit_steps": 1000,
+    "mean_episode_length_final_seconds_at_50hz": 17.188599853515626,
+    "note": "Episode length is control steps, not seconds. The fall-over tag is the raw logged scalar, not a probability."
+  },
+  "main_curves": {
+    "Train/mean_reward": {
+      "tag": "Train/mean_reward",
+      "count": 1000,
+      "first": 0.10580794513225555,
+      "last": 81.450439453125,
+      "max": 84.5025405883789,
+      "max_iteration": 955,
+      "mean_last_50": 80.34795364379883
+    },
+    "Train/mean_episode_length": {
+      "tag": "Train/mean_episode_length",
+      "count": 1000,
+      "first": 20.520000457763672,
+      "last": 859.4299926757812,
+      "max": 924.8800048828125,
+      "max_iteration": 955,
+      "mean_last_50": 857.9632019042969
+    }
+  },
+  "diagnostics": {
+    "Episode_Termination/fell_over": {
+      "count": 1000,
+      "first": 1.5833333730697632,
+      "last": 0.375,
+      "max": 18.45833396911621
+    },
+    "Loss/value": {
+      "count": 1000,
+      "first": 0.03660373017191887,
+      "last": 0.21390393376350403,
+      "max": 0.5192285776138306
+    },
+    "Perf/total_fps": {
+      "count": 1000,
+      "first": 2454.0,
+      "last": 6915.0,
+      "max": 8542.0
+    },
+    "Episode_Reward/track_linear_velocity": {
+      "count": 1000,
+      "first": 0.010174928233027458,
+      "last": 0.9744293689727783,
+      "max": 1.2189140319824219
+    }
+  },
+  "outputs": {
+    "csv": "C:\\Users\\3\\Downloads\\Microduck_RL_lab-20261202T082521Z-1-001\\Microduck_RL_lab\\out\\microduck_colab_training_metrics.csv",
+    "curves": "C:\\Users\\3\\Downloads\\Microduck_RL_lab-20261202T082521Z-1-001\\Microduck_RL_lab\\out\\microduck_colab_training_curves.png",
+    "diagnostics": "C:\\Users\\3\\Downloads\\Microduck_RL_lab-20261202T082521Z-1-001\\Microduck_RL_lab\\out\\microduck_colab_training_diagnostics.png",
+    "summary": "C:\\Users\\3\\Downloads\\Microduck_RL_lab-20261202T082521Z-1-001\\Microduck_RL_lab\\out\\microduck_colab_training_metrics_summary.json"
+  }
+}
