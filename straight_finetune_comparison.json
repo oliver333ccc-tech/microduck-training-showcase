@@ -1,0 +1,78 @@
+{
+  "comparison": "same 8-second deterministic MuJoCo rollout for both policies",
+  "simulator": "MuJoCo 3.10.0",
+  "control_command_m_s": [
+    0.3,
+    0.0,
+    0.0
+  ],
+  "episodes_per_model": 1,
+  "base": {
+    "label": "Before fine-tune",
+    "onnx_file": "walking_train.onnx",
+    "onnx_sha256": "05fa8d091ac95c843445a1b4e639fd178b5d60936fa7f4bee06e464f04ccb9f2",
+    "task": "flat-floor walk; no obstacles",
+    "command_m_s": [
+      0.3,
+      0.0,
+      0.0
+    ],
+    "duration_s": 8.0,
+    "policy_hz": 50,
+    "final_position_m": [
+      0.5862929285321055,
+      0.29442834121717454,
+      0.11672512907505109
+    ],
+    "net_xy_displacement_m": [
+      0.5860430171003458,
+      0.29448702565991547
+    ],
+    "horizontal_path_length_m": 1.0316726203754767,
+    "final_yaw_rad": 1.596646697051137,
+    "mean_forward_velocity_last_2s_m_s": 0.10097901247441769,
+    "mean_absolute_lateral_velocity_last_2s_m_s": 0.07418474357575178,
+    "mean_absolute_yaw_rate_last_2s_rad_s": 0.6039957278987886,
+    "final_upright_metric": 0.9998010396957397,
+    "fell": false,
+    "fall_time_s": null
+  },
+  "straight_finetune": {
+    "label": "Straight-line fine-tune",
+    "onnx_file": "walking_train.onnx",
+    "onnx_sha256": "70f16bd6ddf5e579fbd7c56602e411f4ae88d04b67169434418146246f5d1ef5",
+    "task": "flat-floor walk; no obstacles",
+    "command_m_s": [
+      0.3,
+      0.0,
+      0.0
+    ],
+    "duration_s": 8.0,
+    "policy_hz": 50,
+    "final_position_m": [
+      0.584418924548117,
+      0.33781354259084373,
+      0.11461423643091731
+    ],
+    "net_xy_displacement_m": [
+      0.5838288728830541,
+      0.337812475101074
+    ],
+    "horizontal_path_length_m": 0.9094792452600775,
+    "final_yaw_rad": 1.270148193686845,
+    "mean_forward_velocity_last_2s_m_s": 0.09369325011968613,
+    "mean_absolute_lateral_velocity_last_2s_m_s": 0.05976871324703097,
+    "mean_absolute_yaw_rate_last_2s_rad_s": 0.36316649678966784,
+    "final_upright_metric": 0.9986368417739868,
+    "fell": false,
+    "fall_time_s": null
+  },
+  "caveat": "A single deterministic rollout is an initial comparison, not a statistical success rate or physical-robot safety certification. The fine-tune deliberately narrows command ranges, so turning capability may decline.",
+  "training_details_file": "../straight_finetune_details.json",
+  "deltas_vs_base": {
+    "lateral_velocity_reduction_percent": 19.432607883857223,
+    "yaw_rate_reduction_percent": 39.87267127648897,
+    "lateral_displacement_change_percent": 14.712175975858566,
+    "forward_displacement_change_percent": -0.37781257564453163
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "task": "Mjlab-Velocity-Flat-MicroDuck",
+  "hardware": "Tesla T4 GPU",
+  "upstream_commit": "bae39f5900b318f7e87fc485c30a31213cfa14eb",
+  "base_checkpoint": "MicroduckColab/logs/rsl_rl/microduck_colab_walk/2026-12-03_12-43-09_colab-train-4966c57dee/model_999.pt",
+  "fine_tuned_checkpoint": "MicroduckColab/logs/rsl_rl/microduck_colab_walk/2026-12-04_15-05-52_colab-train-103b324a36/model_1998.pt",
+  "fine_tuning_iterations": 1000,
+  "training_time_seconds_from_colab_log": 1937,
+  "fine_tuned_checkpoint_name": "model_1998.pt",
+  "fine_tuned_onnx": "C:\\Users\\3\\OneDrive\\\u684c\u9762\\\u6a5f\u96fb\\\u5927\u4e8c\u4e0a\\AI\u751f\u6210\u8ab2\\microduck_straight_finetune_20261204T154108Z_583563\\export\\walking_train.onnx",
+  "fine_tuned_onnx_sha256": "70f16bd6ddf5e579fbd7c56602e411f4ae88d04b67169434418146246f5d1ef5",
+  "training_changes": {
+    "lin_vel_x_m_s": [
+      0.1,
+      0.3
+    ],
+    "lin_vel_y_m_s": [
+      -0.02,
+      0.02
+    ],
+    "ang_vel_z_rad_s": [
+      -0.05,
+      0.05
+    ],
+    "turn_in_place_fraction": 0.0,
+    "track_linear_velocity_weight": 3.0,
+    "track_angular_velocity_weight": 3.0,
+    "straight_line_deviation_penalty_weight": -0.15,
+    "penalty": "normalized lateral velocity error and yaw-rate error for near-straight commands"
+  },
+  "onnx_validation": "PASS: input [1,61] -> output [1,14]; finite outputs",
+  "muJoCo_comparison": {
+    "baseline_lateral_drift_m": 0.29448702565991547,
+    "fine_tuned_lateral_drift_m": 0.337812475101074,
+    "baseline_final_yaw_rate_abs_last_2s_rad_s": 0.6039957278987886,
+    "fine_tuned_final_yaw_rate_abs_last_2s_rad_s": 0.36316649678966784,
+    "baseline_lateral_speed_abs_last_2s_m_s": 0.07418474357575178,
+    "fine_tuned_lateral_speed_abs_last_2s_m_s": 0.05976871324703097,
+    "interpretation": "Yaw rate and lateral speed improved in this single rollout; accumulated lateral drift increased. Straight walking is not yet achieved reliably."
+  }
+}

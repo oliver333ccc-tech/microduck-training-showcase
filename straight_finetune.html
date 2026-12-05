@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroDuck 直行微調結果展示</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif; }
+    body { max-width: 1050px; margin: 0 auto; padding: 24px; }
+    img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    section { margin: 22px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th,td { text-align:left; padding:9px; border-bottom:1px solid #8793a333; }
+    .notice { padding:12px 16px; border-left:4px solid #d49a25; }
+    .muted { opacity:.78; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Colab Tesla T4 · PPO · MuJoCo 3.10</p>
+    <h1>MicroDuck：直行微調前後比較</h1>
+    <p>起點是之前訓練的 <code>model_999.pt</code>，再續訓 1000 次，產生 <code>model_1998.pt</code>。兩個策略都在同一 MuJoCo 平地、相同起始姿勢、前進指令 0.30 m/s 下測試 8 秒。</p>
+  </header>
+  <section>
+    <h2>並排行走模擬</h2>
+    <img src="straight_finetune_vs_base.gif" alt="左邊為微調前 Colab model 999，右邊為加上走歪懲罰並續訓 1000 次後的 model 1998；同一平地與相同前進指令下的 8 秒 MuJoCo 模擬。">
+  </section>
+  <section>
+    <h2>MuJoCo 測試數據</h2>
+    <table>
+      <thead><tr><th>指標</th><th>微調前</th><th>微調後</th><th>變化</th></tr></thead>
+      <tbody>
+        <tr><td>前進 X 淨位移</td><td>0.586 m</td><td>0.584 m</td><td>約相同</td></tr>
+        <tr><td>側向 Y 淨偏移</td><td>+0.294 m</td><td>+0.338 m</td><td>反而增加約 15%</td></tr>
+        <tr><td>最後 2 秒平均絕對側向速度</td><td>0.074 m/s</td><td>0.060 m/s</td><td>下降約 19%</td></tr>
+        <tr><td>最後 2 秒平均絕對偏航角速度</td><td>0.604 rad/s</td><td>0.363 rad/s</td><td>下降約 40%</td></tr>
+        <tr><td>8 秒內跌倒</td><td>否</td><td>否</td><td>兩次都完成</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <p class="notice"><strong>結論：</strong>新懲罰降低最後一段時間的轉向與側滑速度，但整段的側向累積偏移反而變大。因此這次微調有部分效果，尚未達成穩定走直線；而且目前每個模型只有單次測試。</p>
+  <section>
+    <h2>本次訓練做了什麼</h2>
+    <ul>
+      <li>從 model_999 checkpoint 續訓 1000 iterations，存成 model_1998。</li>
+      <li>主要命令改為前進 0.10–0.30 m/s；側向命令縮到 ±0.02 m/s，偏航命令縮到 ±0.05 rad/s。</li>
+      <li>新增直行偏差懲罰：接近直行命令時，偏離的側向速度與偏航速度會扣分。</li>
+      <li>新 ONNX 通過格式與有限輸出檢查：61 個輸入數值、14 個關節動作。</li>
+    </ul>
+    <p><a href="walking_train_straight_finetune.onnx">微調後 ONNX 策略</a> · <a href="straight_finetune_comparison.json">完整模擬比較 JSON</a> · <a href="straight_finetune_details.json">訓練設定摘要</a> · <a href="https://github.com/oliver333ccc-tech/microduck-training-showcase">原始訓練展示頁</a></p>
+  </section>
+  <p class="muted">這是單次模擬比較，不是統計成功率、真機測試或安全認證。直行專用微調也可能降低轉彎能力。</p>
+</body>
+</html>
